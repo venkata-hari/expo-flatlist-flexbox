@@ -2,12 +2,15 @@
 
 # dependencies
 node_modules/
-
+# Claude
+.claude
+CLAUDE.md
 # Expo
 .expo/
 dist/
 web-build/
 expo-env.d.ts
+
 
 # Native
 .kotlin/
@@ -17,6 +20,7 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+
 
 # Metro
 .metro-health-check*
