@@ -1,9 +1,8 @@
 
 import React, { useEffect } from 'react'
-import { View, Text, FlatList,StyleSheet, useWindowDimensions, ScrollView, TouchableOpacity } from 'react-native'
+import { View, Text, FlatList,StyleSheet, useWindowDimensions, ScrollView } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
-import { Button, Card, Chip } from 'react-native-paper';
-import CardActions from 'react-native-paper/lib/typescript/components/Card/CardActions';
+import { Card, Chip } from 'react-native-paper';
 const styles = StyleSheet.create({
   button: {
     backgroundColor: 'white',
@@ -22,7 +21,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-export default function index() {
+export default function Index() {
   const[numColumns,setNumColumns]=React.useState(3)
   const {width}=useWindowDimensions()
   useEffect(() => {
