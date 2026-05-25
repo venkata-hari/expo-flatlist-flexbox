@@ -1,98 +1,102 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
+import React, { useEffect } from 'react'
+import { View, Text, FlatList,StyleSheet, useWindowDimensions, ScrollView, TouchableOpacity } from 'react-native'
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { Button, Card, Chip } from 'react-native-paper';
+import CardActions from 'react-native-paper/lib/typescript/components/Card/CardActions';
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+  button: {
+    backgroundColor: 'white',
+    padding: 10,
+    width:60,
+    height:40,
+    marginHorizontal: 5,
+    borderRadius: 8,
+    justifyContent: 'center', 
+    alignItems: 'center',   
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  text: {
+    color: 'white',
+    fontSize: 12,
+    textTransform: 'capitalize',
+    fontWeight: '600',
   },
 });
+export default function index() {
+  const[numColumns,setNumColumns]=React.useState(3)
+  const {width}=useWindowDimensions()
+  useEffect(() => {
+    if (width >= 900){
+      setNumColumns(6)
+    }
+    else if (width >= 600){
+      setNumColumns(4)
+    }
+    else {
+      setNumColumns(3)
+    }
+  }, [width])
+ 
+    const data = [
+    { id: 1, text: '1' }, { id: 2, text: '2' },
+    { id: 3, text: '3' }, { id: 4, text: '4' },
+    { id: 5, text: '5' }, { id: 6, text: '6' },
+    { id: 7, text: '7' }, { id: 8, text: '8' },
+    { id: 9, text: '9' }, { id: 10, text: '10' },
+    { id: 11, text: '11' }, { id: 12, text: '12' },
+    { id: 13, text: '13' }, { id: 14, text: '14' },
+    { id: 15, text: '15' }, { id: 16, text: '16' },
+    { id: 17, text: '17' }, { id: 18, text: '18' },
+    { id: 19, text: '19' }, { id: 20, text: '20' },
+    { id: 21, text: '21' }, { id: 22, text: '22' },
+    { id: 23, text: '23' }, { id: 24, text: '24' },
+    { id: 25, text: '25' }, { id: 26, text: '26' },
+    { id: 27, text: '27' }, { id: 28, text: '28' },
+  ]
+  const tabs=[
+    {id:1,text:'1 rows'},
+    {id:2,text:'2 rows'},
+    {id:3,text:'3 rows'},
+    {id:4,text:'4 rows'},
+    {id:5,text:'5 rows'},
+    {id:6,text:'6 rows'},
+  ]
+  
+  return (
+  <SafeAreaProvider>
+   <SafeAreaView style={{flex:1,backgroundColor:'orange',padding:5}}>
+    <View style={{flex:0.08}}> 
+   <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+   <Card>
+   <Card.Actions>
+   {tabs.map(tab=>(<Chip 
+   style={{backgroundColor:numColumns===tab.id?'orange':'blue'}} 
+   textStyle={{color:'white',fontWeight:'800'}} 
+   key={tab.id} onPress={()=>setNumColumns(tab.id)}>{tab.text}</Chip>))}
+     </Card.Actions>
+     </Card>
+  </ScrollView>
+  </View>
+
+   <FlatList 
+  numColumns={numColumns} 
+  data={data}
+  key={numColumns} 
+  style={{flex:1}}
+    keyExtractor={(item) => item.id.toString()}
+  ListHeaderComponent={()=><View><Text style={{color:'white',fontSize:14,fontWeight:"800",textTransform:'capitalize',textAlign:'center'}}>{numColumns+" rows"}</Text></View>}
+  renderItem={({item}) => (
+    <Card  style={{flex:1,backgroundColor:'blue',height:60,justifyContent:'center',alignItems:'center',margin:5}}>
+      <Card.Actions>
+        <Text style={styles.text}>{item.text}</Text>
+      </Card.Actions>
+    </Card>
+  )}
+
+  ListEmptyComponent={<Text>No Items found</Text>}
+/>
+
+   </SafeAreaView>
+  </SafeAreaProvider>
+  )
+}
